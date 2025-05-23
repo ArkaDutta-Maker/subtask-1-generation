@@ -23,5 +23,5 @@ jobs:
         run: |
           tira-cli login --token ${{ secrets.TIRA_CLIENT_TOKEN }}
           tira-cli verify-installation
-          tira-cli code-submission --path . --task advertisement-in-retrieval-augmented-generation-2025 --dataset ads-in-rag-task-1-generation-spot-check-20250423_1-training --command 'python3 /generate.py'
+          tira-cli code-submission --path task-2 --task advertisement-in-retrieval-augmented-generation-2025 --dataset ads-in-rag-task-1-generation-spot-check-20250423_1-training --command 'python3 /generate.py'
 
