@@ -16,7 +16,7 @@ def main(dataset, output, threshold):
     df = tira.pd.inputs(dataset)
 
     # Load the model and make predictions
-    model = load(Path(__file__).parent / "ad-classification-model.joblib")
+    model = load(Path(__file__).parent / "model.joblib")
     df['label'] = [1 if i[1] >= threshold else 0 for i in model.predict_proba(df["response"])]
     df['tag'] = 'naive-bayes-baseline'
 
