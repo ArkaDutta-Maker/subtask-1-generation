@@ -1,4 +1,4 @@
-name: Upload Software to TIRA
+name: Upload Task 1
 on: workflow_dispatch
 jobs:
   docker-build:
@@ -23,4 +23,4 @@ jobs:
         run: |
           tira-cli login --token ${{ secrets.TIRA_CLIENT_TOKEN }}
           tira-cli verify-installation
-          tira-cli code-submission --path ./task-1 --task advertisement-in-retrieval-augmented-generation-2025 --dataset ads-in-rag-task-1-generation-spot-check-20250423_1-training --command 'python3 ./task-1/generate.py'
+          tira-cli code-submission --path ./task-1 --task advertisement-in-retrieval-augmented-generation-2025 --dataset ads-in-rag-task-1-generation-spot-check-20250423_1-training --command 'python3 /task-1/generate.py'
