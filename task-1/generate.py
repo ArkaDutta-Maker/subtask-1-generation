@@ -134,7 +134,6 @@ def generate_ans(model, tokenizer, prompt, query):
 
 
 def main(dataset, output):
-    FastLanguageModel.for_inference(model)
     tira = Client()
     df = tira.pd.inputs(dataset)
 
@@ -143,6 +142,7 @@ def main(dataset, output):
     for idx, row in tqdm(df.iterrows()):
         _ = build_or_load_index(row["query"]["id"], row["candidates"])
 
+    FastLanguageModel.for_inference(model)
 
     for i, row in tqdm(df.iterrows()):
 
@@ -160,6 +160,5 @@ def main(dataset, output):
     out_df.to_json(output, orient="records", lines=True)
 
 if __name__ == "__main__":
-    
     main()
     

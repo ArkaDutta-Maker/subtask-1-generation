@@ -1,4 +1,4 @@
-FROM webis/advertisement-detection-naive-bayes:0.0.1-dev
+FROM nvcr.io/nvidia/cuda:12.8.0-cudnn-devel-ubuntu24.04
 
 ADD generate.py /
 
