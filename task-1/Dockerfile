@@ -1,12 +1,9 @@
 FROM nvcr.io/nvidia/cuda:12.8.0-cudnn-devel-ubuntu24.04
 
 ADD generate.py /
+ADD requirements.txt /requirements.txt
 
-RUN pip install pip3-autoremove && \
-    pip3-autoremove torch torchvision torchaudio -y && \
-    pip install torch torchvision torchaudio xformers --index-url https://download.pytorch.org/whl/cu121 && \
-    pip install unsloth && \
-    pip install -U langchain-community faiss-cpu
+RUN pip3 install -r /requirements.txt
 
 
 ENTRYPOINT ["python3", "/generate.py"]
