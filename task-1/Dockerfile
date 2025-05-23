@@ -1,10 +1,15 @@
 FROM nvcr.io/nvidia/cuda:12.8.0-cudnn-devel-ubuntu24.04
 
+# copy your app
 ADD generate.py /
 ADD requirements.txt /requirements.txt
 
-RUN apt-get install python3-pip
+# update, install pip, clean up
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends python3-pip && \
+    rm -rf /var/lib/apt/lists/*
 
-RUN pip3 install -r /requirements.txt
+# install Python deps
+RUN pip3 install --no-cache-dir -r /requirements.txt
 
 ENTRYPOINT ["python3", "/generate.py"]
