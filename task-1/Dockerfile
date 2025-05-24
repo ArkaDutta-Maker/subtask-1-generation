@@ -35,5 +35,5 @@ RUN pip install --no-deps trl peft accelerate bitsandbytes
 RUN pip install autoawq
 RUN pip install -r /requirements.txt
 
-ENTRYPOINT ["conda", "run", "--no-capture-output", "-n", "unsloth_env", "python", "/generate.py"]
+ENTRYPOINT ["python3", "/generate.py"]
 
