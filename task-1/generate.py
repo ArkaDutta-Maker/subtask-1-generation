@@ -117,7 +117,7 @@ def generate_ans(model, tokenizer, prompt, query):
               query, # input
               "", # output - leave this blank for generation!
           )
-      ], return_tensors = "pt").to("cuda")
+      ], return_tensors = "pt", truncation = True, max_length=model.config.max_position_embeddings).to("cuda")
     outputs = model.generate(**inputs, max_new_tokens = 3000, use_cache = True)
     text = tokenizer.batch_decode(outputs, skip_special_tokens = True)[0]
     pattern = r"### Response:\s*(.*)"
