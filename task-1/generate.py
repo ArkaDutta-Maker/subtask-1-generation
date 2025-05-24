@@ -34,17 +34,13 @@ alpaca_prompt = """Below is a detailed task description, along with an input que
 {}"""
 
 model, tokenizer = FastLanguageModel.from_pretrained(
-  model_name = "arka08652/orpo_trained_advertise", # YOUR MODEL YOU USED FOR TRAINING
+  model_name = "/root/.cache/huggingface/hub/models--arka08652--orpo_trained_advertise/snapshots/997b8ced48432f0ea94ee3c69dd01cdd6f6ebd81", # YOUR MODEL YOU USED FOR TRAINING
   max_seq_length = 4096,
   dtype = None,
   load_in_4bit = True
 )
 
 EOS_TOKEN = tokenizer.eos_token
-
-@click.command()
-@click.option('--dataset', default='advertisement-in-retrieval-augmented-generation-2025/ads-in-rag-generation-spot-check-20250414-training', help='The dataset to run generations on (can point to a local directory).')
-@click.option('--output', default=Path(get_output_directory(str(Path(__file__).parent))) / "generations.jsonl", help='The file where generated responses should be written to.')
 
 def format_prompt(sample):
 
@@ -133,6 +129,9 @@ def generate_ans(model, tokenizer, prompt, query):
         return None
 
 
+@click.command()
+@click.option('--dataset', default='advertisement-in-retrieval-augmented-generation-2025/ads-in-rag-generation-spot-check-20250414-training', help='The dataset to run generations on (can point to a local directory).')
+@click.option('--output', default=Path(get_output_directory(str(Path(__file__).parent))) / "generations.jsonl", help='The file where generated responses should be written to.')
 def main(dataset, output):
     tira = Client()
     df = tira.pd.inputs(dataset)

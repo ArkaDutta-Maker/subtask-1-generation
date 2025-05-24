@@ -3,3 +3,7 @@ tira>=0.0.159
 unsloth 
 langchain-community
 faiss-cpu
+trl
+peft
+accelerate
+bitsandbytes
