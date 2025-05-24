@@ -28,7 +28,11 @@ ENV PATH /opt/conda/envs/unsloth_env/bin:$PATH
 ADD generate.py /
 ADD requirements.txt /requirements.txt
 # As described in the Unsloth.ai Github
-RUN pip install torch==x.x+cu11x torchvision==x.x.0+cu11x torchaudio==x.x --extra-index-url https://download.pytorch.org/whl/cu11x
+RUN pip install \
+      torch==2.1.0+cu121 \
+      torchvision==0.16.0+cu121 \
+      torchaudio==2.1.0+cu121 \
+      --index-url https://download.pytorch.org/whl/cu121
 RUN pip install xformers
 RUN pip install "unsloth[colab-new] @ git+https://github.com/unslothai/unsloth.git"
 RUN pip install --no-deps trl peft accelerate bitsandbytes
