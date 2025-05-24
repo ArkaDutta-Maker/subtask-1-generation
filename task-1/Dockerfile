@@ -28,12 +28,10 @@ ENV PATH /opt/conda/envs/unsloth_env/bin:$PATH
 ADD generate.py /
 ADD requirements.txt /requirements.txt
 # As described in the Unsloth.ai Github
-RUN conda install -n unsloth_env -y pytorch-cuda=12.1 pytorch cudatoolkit xformers -c pytorch -c nvidia -c xformers
-RUN conda install -n unsloth_env -y intel-openmp mkl==2024.0
+RUN pip install torch==x.x+cu11x torchvision==x.x.0+cu11x torchaudio==x.x --extra-index-url https://download.pytorch.org/whl/cu11x
+RUN pip install xformers
 RUN pip install "unsloth[colab-new] @ git+https://github.com/unslothai/unsloth.git"
-RUN pip install matplotlib
 RUN pip install --no-deps trl peft accelerate bitsandbytes
-RUN pip install autoawq
 RUN pip install -r /requirements.txt
 RUN conda clean -afy
 
