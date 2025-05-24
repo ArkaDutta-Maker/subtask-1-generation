@@ -6,7 +6,7 @@ ADD requirements.txt /requirements.txt
 
 # update, install pip, clean up
 RUN apt-get update && \
-    apt-get install python3-pip && \
+    apt-get install -y --no-install-recommends python3-pip && \
     rm -rf /var/lib/apt/lists/*
 
 # install Python deps
