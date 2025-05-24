@@ -1,0 +1,13 @@
+transformers==4.51.3
+tqdm==4.67.1
+datasets==3.6.0
+huggingface-hub==0.31.2
+jsonl2json==1.0.0
+numpy==2.2.5
+scikit-learn==1.6.1
+pandas==2.2.3
+torch==2.7.0
+datasets==3.6.0
+click
+evaluate
+tira
