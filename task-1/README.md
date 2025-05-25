@@ -1,7 +1,7 @@
 
 ```
 tira-cli code-submission \
-        --mount-hf-model unsloth/gemma-3-12b-it-bnb-4bit sentence-transformers/all-mpnet-base-v2 \
+        --mount-hf-model unsloth/Llama-3.2-3B-Instruct sentence-transformers/all-mpnet-base-v2 \
 	--path . \
 	--task advertisement-in-retrieval-augmented-generation-2025 \
 	--dataset ads-in-rag-task-1-generation-spot-check-20250423_1-training \
