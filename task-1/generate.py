@@ -103,7 +103,7 @@ def generate_prompt(query, ad):
         )
     prompt += (
         "\n## Conclusion:\n"
-        "After reasoning, deliver a concise, fluent paragraph that directly answers the user’s question"
+        "After reasoning, deliver a concise, fluent paragraph that directly answers the user's question"
     )
     if ad:
         prompt += ", including the promotional mention."
