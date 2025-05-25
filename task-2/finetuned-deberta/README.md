@@ -20,3 +20,8 @@ To evaluate your submission locally, you can run the official evaluator locally 
 tira-cli evaluate --predictions . --dataset ads-in-rag-task-2-classification-spot-check-20250423-training
 ```
 
+Submit via:
+
+```
+tira-cli code-submission --path . --task advertisement-in-retrieval-augmented-generation-2025 --dataset ads-in-rag-task-2-classification-spot-check-20250423-training --command '/predict.py'
+```
