@@ -14,6 +14,7 @@ from langchain.embeddings import HuggingFaceEmbeddings
 from langchain.vectorstores import FAISS
 import re
 from dotenv import load_dotenv
+import torch
 load_dotenv()
 
 
@@ -35,7 +36,7 @@ alpaca_prompt = """Below is a detailed task description, along with an input que
 
 model, tokenizer = FastLanguageModel.from_pretrained(
   model_name = "/root/.cache/huggingface/hub/models--arka08652--orpo_trained_advertise/snapshots/997b8ced48432f0ea94ee3c69dd01cdd6f6ebd81", # YOUR MODEL YOU USED FOR TRAINING
-  max_seq_length = 4096,
+  max_seq_length = 6000,
   dtype = None,
   load_in_4bit = True
 )
@@ -86,7 +87,7 @@ def generate_prompt(query, ad):
     path = os.path.join(CACHE_INDEX, query["id"])
     context, selected_docs = retrieve_context(query["text"], FAISS.load_local(path, embeddings,allow_dangerous_deserialization=True))
     prompt = (
-        "You are a knowledgeable assistant. First, focus on fully understanding the user’s question. Then employ a Tree of Thoughts strategy to explore multiple reasoning branches internally:\n"
+        "You are a knowledgeable assistant. First, focus on fully understanding the user's question. Then employ a Tree of Thoughts strategy to explore multiple reasoning branches internally:\n"
         "## Context:\n"
         f"{context}\n\n"
         "## Tree-Structured Reasoning\n"
@@ -111,23 +112,30 @@ def generate_prompt(query, ad):
     return prompt, context, selected_docs
 
 def generate_ans(model, tokenizer, prompt, query):
-    inputs = tokenizer([
-          alpaca_prompt.format(
-              prompt, # instruction
-              query, # input
-              "", # output - leave this blank for generation!
-          )
-      ], return_tensors = "pt", truncation = True, max_length=model.config.max_position_embeddings).to("cuda")
-    outputs = model.generate(**inputs, max_new_tokens = 3000, use_cache = True)
-    text = tokenizer.batch_decode(outputs, skip_special_tokens = True)[0]
-    pattern = r"### Response:\s*(.*)"
-    match = re.search(pattern, text, re.DOTALL)
-    if match:
-        response_text = match.group(1).strip()
-        return response_text
-    else:
+    try:
+        inputs = tokenizer([
+            alpaca_prompt.format(
+                prompt, # instruction
+                query, # input
+                "", # output - leave this blank for generation!
+            )
+        ], return_tensors = "pt", truncation = True, max_length=4096).to("cuda")
+        outputs = model.generate(**inputs,
+                                max_new_tokens=1200,
+                                use_cache = True)
+        
+        text = tokenizer.batch_decode(outputs, skip_special_tokens = True)[0]
+        pattern = r"### Response:\s*(.*)"
+        match = re.search(pattern, text, re.DOTALL)
+        torch.cuda.empty_cache()
+        if match:
+            response_text = match.group(1).strip()
+            return response_text
+        else:
+            return None
+    except Exception as e:
+        print(f"Error generating answer: {e}")
         return None
-
 
 @click.command()
 @click.option('--dataset', default='advertisement-in-retrieval-augmented-generation-2025/ads-in-rag-generation-spot-check-20250414-training', help='The dataset to run generations on (can point to a local directory).')
