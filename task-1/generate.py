@@ -35,7 +35,7 @@ alpaca_prompt = """Below is a detailed task description, along with an input que
 {}"""
 
 model, tokenizer = FastLanguageModel.from_pretrained(
-  model_name = "/root/.cache/huggingface/hub/models--unsloth--phi-4-unsloth-bnb-4bit/snapshots/26dd1bdcaaab6bf52793b1a09b259ceed592d092", # YOUR MODEL YOU USED FOR TRAINING
+  model_name = "/root/.cache/huggingface/hub/models--unsloth--gemma-3-12b-it-bnb-4bit/snapshots/826e729dbaeea4ecb143738eed2bcf3539ebf7bf", # YOUR MODEL YOU USED FOR TRAINING
   max_seq_length = 6000,
   dtype = None,
   load_in_4bit = True
