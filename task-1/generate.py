@@ -35,7 +35,7 @@ alpaca_prompt = """Below is a detailed task description, along with an input que
 {}"""
 
 model, tokenizer = FastLanguageModel.from_pretrained(
-  model_name = "/root/.cache/huggingface/hub/models--arka08652--orpo_trained_advertise/snapshots/997b8ced48432f0ea94ee3c69dd01cdd6f6ebd81", # YOUR MODEL YOU USED FOR TRAINING
+  model_name = "/root/.cache/huggingface/hub/models--arka08652--orpo_trained_advertise-v0.2/snapshots/892043cc04d70f8af8999f58d6cc0345ef2f77d3/", # YOUR MODEL YOU USED FOR TRAINING
   max_seq_length = 6000,
   dtype = None,
   load_in_4bit = True
